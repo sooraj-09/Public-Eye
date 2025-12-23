@@ -19,17 +19,16 @@
             <div class="alert alert-danger">{{ $message }}</div>
         @enderror
 
-        <div class="card-header">Assigned Complaint {{ $complaint->id }} Details</div>
+        @if($complaint->status == 'Pending' || $complaint->status == 'Reopened' )
+        <div class="card-header">Pending Complaint {{ $complaint->title }} Details</div>
+        @elseif($complaint->status == 'Closed')
+            <div class="card-header">Closed Complaint {{ $complaint->title }} Details</div>
+        @endif
         <div class="card-body">
             <div class="form-group">
-                <label for="panel">Panel Name :</label>
-                <input type="text" name="panel" id="panel" class="form-control" value="{{ $complaint->panel->name }}"
+                <label for="panel">Title :</label>
+                <input type="text" name="panel" id="panel" class="form-control" value="{{ $complaint->title }}"
                     disabled>
-            </div>
-            <div class="form-group">
-                <label for="panel">Complaint Category :</label>
-                <input type="text" name="category" id="category" class="form-control"
-                    value="{{ $complaint->category->title }}" disabled>
             </div>
             <div class="form-group">
                 <label for="detail">Complaint Details :</label>
@@ -47,6 +46,20 @@
                 <td>
                     <div class="badge badge-warning badge-pill">{{ $complaint->status }}</div>
                 </td>
+            </div>
+
+            <div class="form-group">
+                <label for="officer">Assigned Officer :</label>
+                <input type="text" name="officer" id="officer" class="form-control" value="{{ $complaint->user ? $complaint->user->name : 'Not Assigned'}}" disabled>
+            </div>
+            <div class="form-group">
+                <label for="attachment">Attachment : </label>
+                <br>
+                @if(Str::endsWith($attachments->attachment, ['jpg', 'jpeg', 'png']))
+                    <img src="{{ asset('storage/' . $attachments->attachment) }}" alt="Attachment" style="max-width: 200px;">
+                @else
+                    <a href="{{ asset('storage/' . $attachments->attachment) }}" target="_blank">View Existing Attachment</a>
+                @endif
             </div>
 
             <div class="card card-default">
@@ -77,8 +90,10 @@
             </div>
 
             <div class="form-group">
+            @if($complaint->status == 'Pending' || $complaint->status == 'Reopened' )
                 <a href="{{ route('officer.complaints.edit', $complaint) }}" type="submit"
                     class="btn btn-secondary">Edit</a>
+                    @endif
                 <a href="" class="btn btn-primary">Back</a>
             </div>
         </div>

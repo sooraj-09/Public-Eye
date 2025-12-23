@@ -31,16 +31,19 @@
                 <div class="collapse" id="collapseDashboards" data-parent="#accordionSidenav">
                     <nav class="sidenav-menu-nested nav accordion" id="accordionSidenavPages">
                         <a class="nav-link" href="{{ route('officer.dashboard') }}">
-                            Default
-                            <span class="badge badge-primary-soft text-primary ml-auto">Updated</span>
+                        Statistical Reports
                         </a>
-                        <a class="nav-link" href="#">Multipurpose</a>
-                        <a class="nav-link" href="#">Affiliate</a>
                     </nav>
                 </div>
+
                 <!-- Sidenav Heading (UI Toolkit)-->
                 <div class="sidenav-menu-heading">Complaints</div>
                 <!-- Sidenav Accordion (Panel)-->
+                 <!-- Create Complaint -->
+                <a class="nav-link" href="{{ route('officer.complaints.create') }}">
+                    <div class="nav-link-icon"><i data-feather="plus-circle"></i></div>
+                    Create Complaint
+                </a>
                 <a class="nav-link collapsed" href="javascript:void(0);" data-toggle="collapse"
                     data-target="#collapseFlows" aria-expanded="false" aria-controls="collapseFlows">
                     <div class="nav-link-icon"><i data-feather="repeat"></i></div>
@@ -49,10 +52,10 @@
                 </a>
                 <div class="collapse" id="collapseFlows" data-parent="#accordionSidenav">
                     <nav class="sidenav-menu-nested nav">
-                        <a class="nav-link" href="{{ route('officer.complaints.index') }}">Assigned Complaints</a>
+                        <a class="nav-link" href="{{ route('officer.complaints.index') }}">Pending Complaints</a>
                     </nav>
                     <nav class="sidenav-menu-nested nav">
-                        <a class="nav-link" href="{{ route('officer.complaints.pick') }}">Unassigned Complaints</a>
+                        <a class="nav-link" href="{{ route('officer.complaints.pick') }}">Closed Complaints</a>
                     </nav>
                 </div>
                 <!-- Sidenav Heading (Account management)-->

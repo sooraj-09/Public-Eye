@@ -41,17 +41,25 @@ class LoginController extends Controller
 
     public function redirectTo()
     {
+        if (Auth::user()->isSuperadmin()) {
+            $this->redirectTo = route('superadmin.dashboard');
+            return $this->redirectTo;
+        }
         // check if user's role is an admin
-        if(Auth::user()->isAdmin())
-        {
+        if (Auth::user()->isAdmin()) {
             $this->redirectTo = route('admin.dashboard');
             return $this->redirectTo;
         }
 
         // check if user's role is an officer
-        elseif(Auth::user()->isOfficer())
-        {
+        if (Auth::user()->isOfficer()) {
             $this->redirectTo = route('officer.dashboard');
+            return $this->redirectTo;
+        }
+
+        // check if user's role is an staff
+        if (Auth::user()->isStaff()) {
+            $this->redirectTo = route('staff.dashboard');
             return $this->redirectTo;
         }
 

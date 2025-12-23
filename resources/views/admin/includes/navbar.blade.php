@@ -3,15 +3,15 @@
     <!-- * * Tip * * You can use text or an image for your navbar brand.-->
     <!-- * * * * * * When using an image, we recommend the SVG format.-->
     <!-- * * * * * * Dimensions: Maximum height: 32px, maximum width: 240px-->
-    <a class="navbar-brand" href="{{ route('admin.dashboard') }}">Comsys - Admin</a>
+    <a class="navbar-brand" href="{{ route('admin.dashboard') }}">Public Eye - Admin</a>
     <!-- Sidenav Toggle Button-->
     <button class="btn btn-icon btn-transparent-dark order-1 order-lg-0 mr-lg-2" id="sidebarToggle"><i data-feather="menu"></i></button>
     <!-- Navbar Search Input-->
     <!-- * * Note: * * Visible only on and above the md breakpoint-->
-    
+
     <!-- Navbar Items-->
     <ul class="navbar-nav align-items-center ml-auto">
-        
+
         <!-- Alerts Dropdown-->
         <li class="nav-item dropdown no-caret d-none d-sm-block mr-3 dropdown-notifications">
             <a class="btn btn-icon btn-transparent-dark dropdown-toggle" id="navbarDropdownAlerts" href="javascript:void(0);" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i data-feather="bell"></i></a>
@@ -41,7 +41,7 @@
         </li>
         <!-- User Dropdown-->
         <li class="nav-item dropdown no-caret mr-3 mr-lg-0 dropdown-user">
-            <a class="btn btn-icon btn-transparent-dark dropdown-toggle" id="navbarDropdownUserImage" href="javascript:void(0);" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><img class="img-fluid" src="{{ env('APP_URL') }}/storage/{{ Auth::user()->picture }}" /></a>
+            <a class="btn btn-icon btn-transparent-dark dropdown-toggle" id="navbarDropdownUserImage" href="javascript:void(0);" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><img class="img-fluid" src={{ asset('images/' . Auth::user()->picture) }} /></a>
             <div class="dropdown-menu dropdown-menu-right border-0 shadow animated--fade-in-up" aria-labelledby="navbarDropdownUserImage">
                 <h6 class="dropdown-header d-flex align-items-center">
                     <img class="dropdown-user-img" src="{{ env('APP_URL') }}/storage/{{ Auth::user()->picture }}" />

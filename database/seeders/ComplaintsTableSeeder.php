@@ -19,7 +19,6 @@ class ComplaintsTableSeeder extends Seeder
             'uuid' => \Illuminate\Support\Str::uuid(),
             'guest_id' => '1',
             'category_id' => '1',
-            'panel_id' => '1',
             'detail' => 'rosak',
             'priority' => 'Low',
             'status' => 'Pending'

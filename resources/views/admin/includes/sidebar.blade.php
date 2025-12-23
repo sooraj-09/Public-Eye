@@ -31,11 +31,10 @@
                 <div class="collapse" id="collapseDashboards" data-parent="#accordionSidenav">
                     <nav class="sidenav-menu-nested nav accordion" id="accordionSidenavPages">
                         <a class="nav-link" href="{{ route('admin.dashboard') }}">
-                            Default
-                            <span class="badge badge-primary-soft text-primary ml-auto">Updated</span>
+                            Statistical Reports
+
                         </a>
-                        <a class="nav-link" href="#">Multipurpose</a>
-                        <a class="nav-link" href="#">Affiliate</a>
+
                     </nav>
                 </div>
                 <!-- Sidenav Heading (UI Toolkit)-->
@@ -84,25 +83,89 @@
                         </a>
                         <div class="collapse" id="pagesCollapseAuth" data-parent="#accordionSidenavPagesMenu">
                             <nav class="sidenav-menu-nested nav">
-                                <a class="nav-link" href="{{ route('admin.users.create') }}">Create Staff Account</a>
                                 <a class="nav-link" href="{{ route('admin.users.index') }}">View All Users</a>
                             </nav>
                         </div>
                     </nav>
                 </div>
                 <!-- Sidenav Heading (Panel and Places)-->
-                <div class="sidenav-menu-heading">Panel and Places</div>
-                <!-- Sidenav Accordion (Panel)-->
+                <div class="sidenav-menu-heading">Settings</div>
+
+                <!-- Department -->
                 <a class="nav-link collapsed" href="javascript:void(0);" data-toggle="collapse"
+                    data-target="#collapseFlows" aria-expanded="false" aria-controls="collapseFlows">
+                    <div class="nav-link-icon"><i data-feather="repeat"></i></div>
+                    Department
+                    <div class="sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                </a>
+                <div class="collapse" id="collapseFlows" data-parent="#accordionSidenav">
+                <nav class="sidenav-menu-nested nav">
+                        <a class="nav-link" href="{{ route('admin.department.create') }}">Add Department</a>
+                    </nav>
+                    <nav class="sidenav-menu-nested nav">
+                        <a class="nav-link" href="{{ route('admin.department.index') }}">Department List</a>
+                    </nav>
+                </div>
+
+                <!-- Section -->
+                <a class="nav-link collapsed" href="javascript:void(0);" data-toggle="collapse"
+                    data-target="#section-collapse" aria-expanded="false" aria-controls="collapseFlows">
+                    <div class="nav-link-icon"><i data-feather="repeat"></i></div>
+                    Section
+                    <div class="sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                </a>
+                <div class="collapse" id="section-collapse" data-parent="#accordionSidenav">
+                <nav class="sidenav-menu-nested nav">
+                        <a class="nav-link" href="{{ route('admin.section.create') }}">Add Section</a>
+                    </nav>
+                    <nav class="sidenav-menu-nested nav">
+                        <a class="nav-link" href="{{ route('admin.section.index') }}">Section List</a>
+                    </nav>
+                </div>
+
+                <!-- Offices -->
+                <a class="nav-link collapsed" href="javascript:void(0);" data-toggle="collapse"
+                    data-target="#office-collapse" aria-expanded="false" aria-controls="collapseFlows">
+                    <div class="nav-link-icon"><i data-feather="repeat"></i></div>
+                    Office
+                    <div class="sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                </a>
+                <div class="collapse" id="office-collapse" data-parent="#accordionSidenav">
+                <nav class="sidenav-menu-nested nav">
+                        <a class="nav-link" href="{{ route('admin.office.create') }}">Add Office</a>
+                    </nav>
+                    <nav class="sidenav-menu-nested nav">
+                        <a class="nav-link" href="{{ route('admin.office.index') }}">Office List</a>
+                    </nav>
+                </div>
+
+                <!-- Seats -->
+                <!-- <a class="nav-link collapsed" href="javascript:void(0);" data-toggle="collapse"
+                    data-target="#seat-collapse" aria-expanded="false" aria-controls="collapseFlows">
+                    <div class="nav-link-icon"><i data-feather="repeat"></i></div>
+                    Seat
+                    <div class="sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                </a>
+                <div class="collapse" id="seat-collapse" data-parent="#accordionSidenav">
+                <nav class="sidenav-menu-nested nav">
+                        <a class="nav-link" href="{{ route('admin.department.create') }}">Add Seat</a>
+                    </nav>
+                    <nav class="sidenav-menu-nested nav">
+                        <a class="nav-link" href="{{ route('admin.department.index') }}">Seat List</a>
+                    </nav>
+                </div> -->
+
+                <!-- Sidenav Accordion (Panel)-->
+                <!-- <a class="nav-link collapsed" href="javascript:void(0);" data-toggle="collapse"
                     data-target="#collapseComponents" aria-expanded="false" aria-controls="collapseComponents">
                     <div class="nav-link-icon"><i data-feather="package"></i></div>
                     Panel
                     <div class="sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
                 </a>
                 <div class="collapse" id="collapseComponents" data-parent="#accordionSidenav">
-                    <nav class="sidenav-menu-nested nav accordion" id="accordionSidenavPagesMenu">
+                    <nav class="sidenav-menu-nested nav accordion" id="accordionSidenavPagesMenu"> -->
                         <!-- Nested Sidenav Accordion (Profile)-->
-                        <a class="nav-link collapsed" href="javascript:void(0);" data-toggle="collapse"
+                        <!-- <a class="nav-link collapsed" href="javascript:void(0);" data-toggle="collapse"
                             data-target="#pagesCollapseAccount" aria-expanded="false"
                             aria-controls="pagesCollapseAccount">
                             Panel
@@ -113,9 +176,9 @@
                                 <a class="nav-link" href="{{ route('admin.panels.index') }}">List of Panel</a>
                                 <a class="nav-link" href="{{ route('admin.panels.create') }}">Add Panel</a>
                             </nav>
-                        </div>
+                        </div> -->
                         <!-- Nested Sidenav Accordion (Manage Account)-->
-                        <a class="nav-link collapsed" href="javascript:void(0);" data-toggle="collapse"
+                        <!-- <a class="nav-link collapsed" href="javascript:void(0);" data-toggle="collapse"
                             data-target="#pagesCollapseAuth" aria-expanded="false" aria-controls="pagesCollapseAuth">
                             Person In Charge
                             <div class="sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
@@ -127,9 +190,22 @@
                             </nav>
                         </div>
                     </nav>
-                </div>
+                </div> -->
+
+                <!-- <a class="nav-link collapsed" href="javascript:void(0);" data-toggle="collapse"
+                    data-target="#collapseUtilities" aria-expanded="false" aria-controls="collapseUtilities">
+                    <div class="nav-link-icon"><i data-feather="tool"></i></div>
+                    Department
+                    <div class="sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                </a>
+                <div class="collapse" id="collapseUtilities" data-parent="#accordionSidenav">
+                    <nav class="sidenav-menu-nested nav">
+                        <a class="nav-link" href="{{ route('admin.states.index') }}">Create</a>
+                        <a class="nav-link" href="{{ route('admin.cities.index') }}">View all</a>
+                    </nav>
+                </div> -->
                 <!-- Sidenav Accordion (Places)-->
-                <a class="nav-link collapsed" href="javascript:void(0);" data-toggle="collapse"
+                <!-- <a class="nav-link collapsed" href="javascript:void(0);" data-toggle="collapse"
                     data-target="#collapseUtilities" aria-expanded="false" aria-controls="collapseUtilities">
                     <div class="nav-link-icon"><i data-feather="tool"></i></div>
                     Place
@@ -141,7 +217,7 @@
                         <a class="nav-link" href="{{ route('admin.cities.index') }}">City List</a>
                         <a class="nav-link" href="{{ route('admin.districts.index') }}">District List</a>
                     </nav>
-                </div>
+                </div> -->
             </div>
         </div>
         <!-- Sidenav Footer-->

@@ -13,6 +13,7 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.28.0/feather.min.js" crossorigin="anonymous"></script>
     </head>
     <body class="bg-primary">
+        @include('flash::message')
         <div id="layoutAuthentication">
             <div id="layoutAuthentication_content">
                 <main>

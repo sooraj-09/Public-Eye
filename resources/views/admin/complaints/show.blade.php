@@ -15,15 +15,11 @@
 
 @section('content')
     <div class="card mb-4">
-        <div class="card-header">Show Complaint {{ $complaint->id }} Details</div>
+        <div class="card-header">Show Complaint {{ $complaint->title }} Details</div>
         <div class="card-body">
             <div class="form-group">
-                <label for="panel">Panel Name :</label>
-                <input type="text" name="panel" id="panel" class="form-control" value="{{ $complaint->panel->name }}" disabled>
-            </div>
-            <div class="form-group">
-                <label for="panel">Complaint Category :</label>
-                <input type="text" name="category" id="category" class="form-control" value="{{ $complaint->category->title }}" disabled>
+                <label for="panel">Title :</label>
+                <input type="text" name="panel" id="panel" class="form-control" value="{{ $complaint->title }}" disabled>
             </div>
             <div class="form-group">
                 <label for="detail">Complaint Details :</label>
@@ -62,7 +58,7 @@
             </div>
 
             <div class="form-group">
-                <a href="{{ route('admin.complaints.edit', $complaint) }}" type="submit" class="btn btn-secondary">Edit</a>
+                <!--<a href="{{ route('admin.complaints.edit', $complaint) }}" type="submit" class="btn btn-secondary">Edit</a>-->
                 <a href="" class="btn btn-primary">Back</a>
             </div>
         </div>

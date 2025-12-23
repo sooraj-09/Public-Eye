@@ -25,12 +25,20 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        Gate::define('admin-views', function($user) {
+        Gate::define('admin-views', function ($user) {
             return $user->role === 'admin';
         });
 
-        Gate::define('officer-views', function($user) {
+        Gate::define('officer-views', function ($user) {
             return $user->role === 'officer';
+        });
+
+        Gate::define('superadmin-views', function ($user) {
+            return $user->role === 'superadmin';
+        });
+
+        Gate::define('staff-views', function ($user) {
+            return $user->role === 'staff';
         });
     }
 }

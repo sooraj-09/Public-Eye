@@ -15,11 +15,15 @@ class Complaint extends Model
      * @var array
      */
     protected $fillable = [
+        'user_id',
+        'reporting_user',
         'detail',
         'status',
-        'category_id',
-        'panel_id',
-        'user_id',
+        'department_id',
+        'section_id',
+        'office_id',
+        'title',
+        'priority',
     ];
 
     // each and every complaint belongs to a user
@@ -46,6 +50,21 @@ class Complaint extends Model
         return $this->belongsTo(Category::class);
     }
 
+    public function office()
+    {
+        return $this->belongsTo(Office::class);
+    }
+
+    public function department()
+    {
+        return $this->belongsTo(Department::class);
+    }
+
+    public function section()
+    {
+        return $this->belongsTo(Section::class);
+    }
+
     // a complaint can have many comments
     // morph
     public function comments()
@@ -59,9 +78,14 @@ class Complaint extends Model
         return $this->hasMany(Attachment::class);
     }
 
-    // public function getRouteKeyName()
-    // {
-    //     return 'uuid';
-    // }
+    public function reportingUser()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function assignments()
+    {
+        return $this->hasMany(ComplaintAssignments::class, 'complaint_id');
+    }
 
 }

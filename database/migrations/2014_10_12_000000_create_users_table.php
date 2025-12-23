@@ -18,7 +18,9 @@ class CreateUsersTable extends Migration
             // $table->string('uuid')->nullable();
             $table->string('name');
             $table->string('email')->unique();
-            $table->enum('role', ['officer', 'admin'])->default('admin');
+            $table->enum('role', ['officer', 'admin', 'staff', 'superadmin'])->default('admin');
+            $table->unsignedBigInteger('department_id')->nullable();;
+            $table->foreign('department_id')->references('id')->on('departments');
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();

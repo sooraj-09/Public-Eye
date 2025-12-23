@@ -9,12 +9,15 @@ use Illuminate\Http\Request;
 use App\Rules\MatchOldPassword;
 use Illuminate\Support\Facades\Hash;
 use App\Models\User;
+use Exception;
+
+use function PHPUnit\Framework\throwException;
 
 class UserController extends Controller
 {
     public function index()
     {
-        return view('admin.users.index')->with('users', User::all());
+        return view('admin.users.index')->with('users', User::whereIn('role', ['staff','officer'])->get());
     }
 
     public function profile()
@@ -25,10 +28,10 @@ class UserController extends Controller
     public function profileUpdate(Request $request, User $user)
     {
         // dd($request->all());
-        $this->validate(request(), [
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-        ]);
+            $this->validate(request(), [
+                'name' => ['required', 'string'],
+                'email' => ['required', 'string', 'email'],
+            ]);
 
         // $data = request()->only(['name', 'email']);
 
@@ -44,16 +47,23 @@ class UserController extends Controller
 
     public function upload(Request $request)
     {
-        $data = request()->only(['picture']);
+        try {
+            $data = request()->only(['picture']);
 
-        if($request->hasFile('picture'))
-        {
-            $filename = auth()->user()->name.'-'.date("d-m-Y").'.'.$request->picture->getClientOriginalExtension();
-            Storage::disk('public')->put($filename, File::get($request->picture));
-            auth()->user()->update(['picture' => $filename]);
+            if ($request->hasFile('picture')) {
+                $file = $request->file('picture');
+                $filename = auth()->user()->name . '_' . date("d-m-Y") . '.' . $request->picture->getClientOriginalExtension();
+                //dd($filename);
+
+                // Move file to public/images directory
+                $file->move(public_path('images'), $filename);
+                auth()->user()->update(['picture' => $filename]);
+            }
+
+            return redirect(route('admin.users.profile'));
+        } catch (Exception $e) {
+            throw new \Exception("Something went wrong!");
         }
-
-        return redirect(route('admin.users.profile'));
     }
 
     public function password()
@@ -63,6 +73,7 @@ class UserController extends Controller
 
     public function passwordUpdate(Request $request, User $user)
     {
+        // dd(Hash::make('admin@123'));
         // dd($request->all());
         // $this->validate(request(), [
         //     'new-password' => ['required', 'string', 'min:8', 'confirmed'],
@@ -77,7 +88,7 @@ class UserController extends Controller
         //     dd($user);
         //     return redirect(route('admin.users.profile'));
         // }
-        
+
         $request->validate([
             'password' => ['required', new MatchOldPassword],
             'new_password' => ['required'],
@@ -85,11 +96,10 @@ class UserController extends Controller
         ]);
 
         $data = request()->only(['new-password', 'password', 'password_confirmation']);
-   
-        User::find(auth()->user()->id)->update(['password'=> Hash::make($request->new_password)]);
-        
+
+        User::find(auth()->user()->id)->update(['password' => Hash::make($request->new_password)]);
+
         return redirect(route('admin.users.profile'));
-        
     }
 
     public function create()
@@ -114,9 +124,8 @@ class UserController extends Controller
             'role' => $request->role
         ]);
 
-        if($request->hasFile('picture'))
-        {
-            $filename = $user->name.'-'.date("d-m-Y").'.'.$request->picture->getClientOriginalExtension();
+        if ($request->hasFile('picture')) {
+            $filename = $user->name . '-' . date("d-m-Y") . '.' . $request->picture->getClientOriginalExtension();
             Storage::disk('public')->put($filename, File::get($request->picture));
             $user->update(['picture' => $filename]);
         }
@@ -127,5 +136,11 @@ class UserController extends Controller
     public function show(User $user)
     {
         return view('admin.users.show')->with('user', $user);
+    }
+    public function destroy($id) {
+        $user = User::findOrFail($id);
+        $user->forceDelete();
+
+        return redirect()->route('admin.users.index');
     }
 }

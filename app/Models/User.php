@@ -19,9 +19,12 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'mobile',
+        'is_verified',
         'password',
         'picture',
-        'role'
+        'role',
+        'office_id'
     ];
 
     /**
@@ -48,11 +51,20 @@ class User extends Authenticatable
         return $this->role == 'admin';
     }
 
+    public function isSuperadmin()
+    {
+        return $this->role == 'superadmin';
+    }
+
     public function isOfficer()
     {
         return $this->role == 'officer';
     }
 
+    public function isStaff()
+    {
+        return $this->role == 'staff';
+    }
     // 1 user can has many complaints
     public function complaints()
     {
@@ -65,8 +77,7 @@ class User extends Authenticatable
         return $this->hasMany(Comment::class);
     }
 
-    // public function getRouteKeyName()
-    // {
-    //     return 'uuid';
-    // }
+    public function office() {
+        return $this->belongsTo('office_id');
+    }
 }

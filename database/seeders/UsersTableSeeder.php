@@ -16,35 +16,12 @@ class UsersTableSeeder extends Seeder
     public function run()
     {
         User::create([
-            'name' => 'Admin Ahmad',
+            'name' => 'admin',
             'uuid' => \Illuminate\Support\Str::uuid(),
-            'email' => 'admin@medkad.com',
-            'role' => 'admin',
-            'password' => Hash::make('admin@medkad.com')
-        ]);
-
-        User::create([
-            'name' => 'Admin Iman',
-            'uuid' => \Illuminate\Support\Str::uuid(),
-            'email' => 'iman@medkad.com',
-            'role' => 'admin',
-            'password' => Hash::make('iman@medkad.com')
-        ]);
-
-        User::create([
-            'name' => 'Officer Abu',
-            'uuid' => \Illuminate\Support\Str::uuid(),
-            'email' => 'crew@medkad.com',
-            'role' => 'officer',
-            'password' => Hash::make('crew@medkad.com')
-        ]);
-
-        User::create([
-            'name' => 'Officer Adib',
-            'uuid' => \Illuminate\Support\Str::uuid(),
-            'email' => 'adib@medkad.com',
-            'role' => 'officer',
-            'password' => Hash::make('adib@medkad.com')
+            'email' => 'admin@gcode.com',
+            'department_id' => NULL,
+            'role' => 'superadmin',
+            'password' => Hash::make('admin@123')
         ]);
     }
 }
